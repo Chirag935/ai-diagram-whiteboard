@@ -1,0 +1,11 @@
+.whiteboard {
+    border: 1px solid #ccc;
+    background-color: white;
+    cursor: crosshair;
+    display: block;
+    margin: 0 auto;
+}
+
+.whiteboard:hover {
+    border-color: #999;
+}

@@ -1,0 +1,30 @@
+{
+  "name": "ai-diagram-whiteboard-shared",
+  "version": "1.0.0",
+  "description": "Shared library for the AI-assisted collaborative diagramming tool.",
+  "main": "src/protocol.ts",
+  "scripts": {
+    "build": "tsc",
+    "test": "jest"
+  },
+  "dependencies": {
+    "typescript": "^4.5.0"
+  },
+  "devDependencies": {
+    "jest": "^27.0.0",
+    "ts-jest": "^27.0.0",
+    "@types/jest": "^27.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yourusername/ai-diagram-whiteboard.git"
+  },
+  "keywords": [
+    "AI",
+    "diagramming",
+    "collaboration",
+    "whiteboard"
+  ],
+  "author": "Your Name",
+  "license": "MIT"
+}
