@@ -180,8 +180,8 @@ const Whiteboard: React.FC<WhiteboardProps> = ({
     // Handle mouse movement for cursor tracking
     const handleMouseMoveForCursor = useCallback((event: MouseEvent) => {
         const pos = getMousePos(event);
-        sendCursorMove({ x: pos.x, y: pos.y });
-    }, [getMousePos, sendCursorMove]);
+        sendCursorMove({ x: pos.x, y: pos.y, tool: selectedTool });
+    }, [getMousePos, sendCursorMove, selectedTool]);
 
     const handleMouseDown = useCallback((event: MouseEvent) => {
         const { x, y } = getMousePos(event);
@@ -927,11 +927,37 @@ const Whiteboard: React.FC<WhiteboardProps> = ({
                             backgroundColor: user.color || '#ff0000',
                             border: '2px solid white',
                             borderRadius: '50%',
-                            boxShadow: '0 0 4px rgba(0,0,0,0.3)'
-                        }} />
+                            boxShadow: '0 0 4px rgba(0,0,0,0.3)',
+                            position: 'relative'
+                        }}>
+                            {/* Tool indicator */}
+                            <div style={{
+                                position: 'absolute',
+                                top: '-8px',
+                                left: '50%',
+                                transform: 'translateX(-50%)',
+                                fontSize: '12px',
+                                color: user.color || '#ff0000',
+                                backgroundColor: 'rgba(255,255,255,0.9)',
+                                padding: '1px 3px',
+                                borderRadius: '2px',
+                                border: `1px solid ${user.color || '#ff0000'}`,
+                                whiteSpace: 'nowrap'
+                            }}>
+                                {user.cursor.tool === 'pen' && '✏️'}
+                                {user.cursor.tool === 'eraser' && '🧽'}
+                                {user.cursor.tool === 'rectangle' && '▭'}
+                                {user.cursor.tool === 'circle' && '○'}
+                                {user.cursor.tool === 'line' && '━'}
+                                {user.cursor.tool === 'triangle' && '△'}
+                                {user.cursor.tool === 'star' && '⭐'}
+                                {user.cursor.tool === 'arrow' && '➡️'}
+                                {user.cursor.tool === 'text' && '📝'}
+                            </div>
+                        </div>
                         <div style={{
                             position: 'absolute',
-                            top: '25px',
+                            top: '30px',
                             left: '50%',
                             transform: 'translateX(-50%)',
                             backgroundColor: 'rgba(0,0,0,0.8)',

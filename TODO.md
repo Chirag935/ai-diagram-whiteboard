@@ -55,7 +55,7 @@
 
 ## Phase 7: Final Touches
 
-- [ ] Add user cursor indicators for better collaboration visibility
-- [ ] Implement clear canvas functionality
-- [ ] Add undo/redo features if time permits
+- [x] Add user cursor indicators for better collaboration visibility
+- [x] Implement clear canvas functionality
+- [x] Add undo/redo features if time permits
 - [ ] Final UI polish and responsive design adjustments
